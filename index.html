@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>StudyBee 🐝🌿</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="image_cfb56002.jpg" />
+  <meta name="theme-color" content="#FFE4EC" />
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --blush: #FFE4EC;
+      --leaf-green: #C9E4CA;
+      --leaf-border: #87BBA2;
+      --tree-brown: #D4A373;
+      --cream: #FFFDF7;
+      --text: #4A3728;
+    }
+    * { box-sizing: border-box; font-family: 'Quicksand', sans-serif; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0; padding: 16px 16px 120px 16px;
+      background: linear-gradient(180deg, #FFE4EC 0%, #FFF0F5 60%, #E8F5E9 100%);
+      color: var(--text); min-height: 100vh; overflow-x: hidden;
+    }
+    .spring-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden; }
+    .float-item { position: absolute; font-size: 20px; opacity: 0.55; animation: floatUp 12s infinite linear; }
+    @keyframes floatUp {
+      0% { transform: translateY(105vh) rotate(0deg); }
+      100% { transform: translateY(-10vh) rotate(360deg); }
+    }
+    .container { position: relative; z-index: 1; max-width: 540px; margin: 0 auto; }
+    .header {
+      display: flex; align-items: center; gap: 12px;
+      background: rgba(255, 255, 255, 0.85); padding: 12px 16px;
+      border-radius: 24px; border: 2px solid #FFB3C6;
+      box-shadow: 0 6px 16px rgba(255, 143, 171, 0.2); margin-bottom: 18px;
+    }
+    .header img { width: 52px; height: 52px; border-radius: 16px; border: 2px solid #87BBA2; object-fit: cover; }
+    .header h1 { margin: 0; font-size: 24px; color: #588157; }
+    .header p { margin: 2px 0 0; font-size: 12px; color: #8C6D53; }
+
+    .subject-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .subject-box {
+      background: linear-gradient(145deg, #D8F3DC, #B7E4C7);
+      border: 3px solid #74C69D; border-radius: 24px;
+      padding: 20px 14px; text-align: center; cursor: pointer;
+      box-shadow: 0 6px 0 #74C69D, 0 10px 18px rgba(116, 198, 157, 0.25);
+      transition: transform 0.15s;
+    }
+    .subject-box:active { transform: translateY(4px); box-shadow: 0 2px 0 #74C69D; }
+    .subject-box .emoji { font-size: 36px; display: block; margin-bottom: 6px; }
+    .subject-box h3 { margin: 0; font-size: 18px; color: #1B4332; }
+
+    .chapter-tube {
+      background: linear-gradient(90deg, #E6CCB2, #DDB892);
+      border: 3px solid #B08968; border-radius: 999px;
+      padding: 15px 22px; margin-bottom: 14px; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+      box-shadow: 0 5px 0 #B08968, 0 8px 15px rgba(176, 137, 104, 0.25);
+      transition: transform 0.15s;
+    }
+    .chapter-tube:active { transform: translateY(3px); box-shadow: 0 2px 0 #B08968; }
+    .chapter-tube span { font-weight: 700; font-size: 16px; color: #4A321F; }
+
+    .note-line {
+      background: var(--cream); border-left: 6px solid #74C69D;
+      border-radius: 16px; padding: 14px 16px; margin-bottom: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05); font-size: 15px; line-height: 1.5;
+      animation: fadeIn 0.4s ease;
+    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .sim-card {
+      background: #FFF9EC; border: 3px solid #F4A261; border-radius: 24px;
+      padding: 16px; margin: 16px 0; text-align: center;
+      box-shadow: 0 6px 15px rgba(244, 162, 97, 0.2);
+    }
+    canvas { background: #FFFDF9; border-radius: 18px; border: 2px dashed #E9C46A; max-width: 100%; }
+    .controls { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; text-align: left; font-size: 13px; font-weight: 700; }
+    input[type=range] { accent-color: #E76F51; width: 100%; }
+
+    .btn {
+      background: linear-gradient(135deg, #FF8FAB, #FB6F92); color: white;
+      border: none; border-radius: 999px; padding: 11px 18px; font-weight: 700;
+      font-size: 14px; cursor: pointer; box-shadow: 0 4px 0 #D94E70;
+      transition: all 0.2s; margin: 4px;
+    }
+    .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #D94E70; }
+    .btn-green { background: linear-gradient(135deg, #74C69D, #52B788); box-shadow: 0 4px 0 #2D6A4F; }
+
+    .quiz-card {
+      background: #FFF0F5; border: 3px solid #FF8FAB; border-radius: 24px;
+      padding: 18px; margin-top: 18px;
+    }
+    .quiz-opt {
+      display: block; width: 100%; text-align: left;
+      background: white; border: 2px solid #FFB3C6; border-radius: 18px;
+      padding: 12px 16px; margin: 8px 0; font-size: 14px; font-weight: 700;
+      color: var(--text); cursor: pointer; transition: all 0.25s;
+    }
+    .quiz-opt.correct {
+      background: linear-gradient(135deg, #FFF3B0, #FFE066);
+      border-color: #F59F00; color: #5C3C00;
+      box-shadow: 0 0 20px #FFD43B, 0 0 35px #FF8FAB;
+      transform: scale(1.02);
+    }
+    .quiz-opt.wrong { background: #FFE3E3; border-color: #FA5252; }
+
+    .kpop-cheer {
+      background: linear-gradient(135deg, #F3D9FA, #FFE3EC);
+      border: 3px solid #CC5DE8; border-radius: 20px;
+      padding: 14px; margin-top: 12px; text-align: center;
+      box-shadow: 0 0 20px rgba(204, 93, 232, 0.35);
+      animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    @keyframes popIn { from { transform: scale(0.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+    .sparkle {
+      position: fixed; pointer-events: none; font-size: 24px; z-index: 999;
+      animation: burst 1s ease-out forwards;
+    }
+    @keyframes burst {
+      0% { transform: translate(0, 0) scale(0.5); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(1.4); opacity: 0; }
+    }
+
+    .bee-buddy {
+      position: fixed; bottom: 14px; right: 14px; z-index: 50;
+      display: flex; align-items: flex-end; gap: 8px; max-width: 88%;
+    }
+    .speech-bubble {
+      background: #FFFDF7; border: 2px solid #74C69D; border-radius: 18px 18px 4px 18px;
+      padding: 10px 14px; font-size: 12.5px; font-weight: 700; color: #2D6A4F;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1); max-width: 220px;
+    }
+    .bee-avatar {
+      width: 68px; height: 68px; border-radius: 50%; background: #FFF3B0;
+      border: 3px solid #74C69D; display: flex; align-items: center; justify-content: center;
+      font-size: 36px; cursor: pointer; box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+      animation: bob 2.5s ease-in-out infinite;
+    }
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+    input[type=text], textarea {
+      width: 100%; padding: 10px 14px; border-radius: 14px;
+      border: 2px solid #FFB3C6; margin: 6px 0; font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="spring-bg" id="springBg"></div>
+  <div class="container">
+    <div class="header">
+      <img src="image_cfb56002.jpg" alt="StudyBee" onerror="this.style.display='none'" />
+      <div>
+        <h1>StudyBee 🐝🌿</h1>
+        <p>Your cozy spring study hive</p>
+      </div>
+    </div>
+    <div id="app"></div>
+  </div>
+
+  <div class="bee-buddy" onclick="pokeBee()">
+    <div class="speech-bubble" id="beeSpeech">Buzz buzz! Put on your study glasses—let's master every line! 📖✨</div>
+    <div class="bee-avatar" id="beeAvatar">🐝</div>
+  </div>
+
+<script>
+const defaultData = [
+  {
+    id: "subj_physics",
+    name: "Physics",
+    emoji: "🌿",
+    chapters: [
+      {
+        id: "chap_grad",
+        title: "Ch 1: Gradient of a Scalar (∇φ)",
+        hasCampfireSim: true,
+        notes: [
+          "1. A scalar field gives a single number at every spot in space (like temperature in a room or height on a hill).",
+          "2. The gradient (∇φ) turns that scalar field into a vector arrow pointing where the value rises the fastest.",
+          "3. Constant Surface (Zero Change): Walking in a circle around a campfire keeps you at the exact same warmth (0°C change).",
+          "4. Why 90° Matters: Turning 90° (normal/perpendicular) straight toward the fire wastes zero sideways movement—100% of your step goes into hotter air!",
+          "5. Bike Wheel Rule: Even as you walk around a curved ring, the gradient arrow turns with the curve so the angle stays locked at 90°.",
+          "6. Steepness, Not Speed: Speed measures change over TIME (m/s), while Gradient measures steepness over SPACE/DISTANCE (°C/m or V/m)."
+        ],
+        quiz: [
+          {
+            q: "1. If you walk along a constant-temperature ring around a campfire, how much does your warmth change?",
+            opts: ["Increases super fast", "Zero change (0°C)", "Drops to freezing"],
+            ans: 1
+          },
+          {
+            q: "2. Why does the gradient always point at 90° to a constant-value surface?",
+            opts: ["Because circles only have 90° angles", "To waste zero sideways motion and get maximum rise per meter", "Because temperature moves in circles"],
+            ans: 1
+          },
+          {
+            q: "3. What is the difference between Speed and Gradient?",
+            opts: ["Gradient measures change over distance (space), not time", "They are the exact same thing", "Gradient only works in cold weather"],
+            ans: 0
+          },
+          {
+            q: "4. As you walk around a circular ring, why is the gradient still at 90°?",
+            opts: ["The ring isn't curved", "Like a bike spoke on a tire, the curve rotates along with the arrow", "The fire moves with you"],
+            ans: 1
+          }
+        ]
+      }
+    ]
+  }
+];
+
+let appData = JSON.parse(localStorage.getItem("studybee_data")) || defaultData;
+function saveData() { localStorage.setItem("studybee_data", JSON.stringify(appData)); }
+
