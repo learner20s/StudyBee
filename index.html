@@ -166,52 +166,6 @@
     <div class="bee-avatar" id="beeAvatar">🐝</div>
   </div>
 
-<script>
-const defaultData = [
-  {
-    id: "subj_physics",
-    name: "Physics",
-    emoji: "🌿",
-    chapters: [
-      {
-        id: "chap_grad",
-        title: "Ch 1: Gradient of a Scalar (∇φ)",
-        hasCampfireSim: true,
-        notes: [
-          "1. A scalar field gives a single number at every spot in space (like temperature in a room or height on a hill).",
-          "2. The gradient (∇φ) turns that scalar field into a vector arrow pointing where the value rises the fastest.",
-          "3. Constant Surface (Zero Change): Walking in a circle around a campfire keeps you at the exact same warmth (0°C change).",
-          "4. Why 90° Matters: Turning 90° (normal/perpendicular) straight toward the fire wastes zero sideways movement—100% of your step goes into hotter air!",
-          "5. Bike Wheel Rule: Even as you walk around a curved ring, the gradient arrow turns with the curve so the angle stays locked at 90°.",
-          "6. Steepness, Not Speed: Speed measures change over TIME (m/s), while Gradient measures steepness over SPACE/DISTANCE (°C/m or V/m)."
-        ],
-        quiz: [
-          {
-            q: "1. If you walk along a constant-temperature ring around a campfire, how much does your warmth change?",
-            opts: ["Increases super fast", "Zero change (0°C)", "Drops to freezing"],
-            ans: 1
-          },
-          {
-            q: "2. Why does the gradient always point at 90° to a constant-value surface?",
-            opts: ["Because circles only have 90° angles", "To waste zero sideways motion and get maximum rise per meter", "Because temperature moves in circles"],
-            ans: 1
-          },
-          {
-            q: "3. What is the difference between Speed and Gradient?",
-            opts: ["Gradient measures change over distance (space), not time", "They are the exact same thing", "Gradient only works in cold weather"],
-            ans: 0
-          },
-          {
-            q: "4. As you walk around a circular ring, why is the gradient still at 90°?",
-            opts: ["The ring isn't curved", "Like a bike spoke on a tire, the curve rotates along with the arrow", "The fire moves with you"],
-            ans: 1
-          }
-        ]
-      }
-    ]
-  }
-];
-
-let appData = JSON.parse(localStorage.getItem("studybee_data")) || defaultData;
-function saveData() { localStorage.setItem("studybee_data", JSON.stringify(appData)); }
-
+  <script src="app.js"></script>
+</body>
+</html>
